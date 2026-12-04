@@ -37,12 +37,12 @@ function get_right_hand_side(UDE::MultiUDE)
     if UDE.X == 0
         rhs = function (u,series,t)
             series = int_labs[str_labs .== series][1]
-            return UDE.process_model.right_hand_side(u,series,t,pars)
+            return UDE.process_model.right_hand_side(u,series,pars,t)
         end
     else
         rhs = function (u,series,x,t)
             series = int_labs[str_labs .== series][1]
-            return UDE.process_model.right_hand_side(u,series,x,t,pars)
+            return UDE.process_model.right_hand_side(u,series,x,pars,t)
         end
     end
     return rhs
